@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  padding: 25px;
+  border-radius: 20px;
+  width: 92%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 2;
+}
+
+button {
+  padding: 14px 26px;
+  margin: 12px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #444; color: white; position: relative; }
+
+#response { margin-top: 20px; font-size: 20px; }
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+#popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: white;
+  color: #ff4d6d;
+  padding: 25px 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  text-align: center;
+  z-index: 10;
+}
+
+#musicPlayer {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0;
+}
+</style>
+</head>
+<body>
+<iframe id="musicPlayer" src="https://www.youtube.com/embed/450p7goxZqg?autoplay=1&mute=1&loop=1&playlist=450p7goxZqg" allow="autoplay"></iframe>
+<div class="card">
+  <h1>Hey sweet Gifty ❤️</h1>
+  <p>From the moment you came into my life, everything felt brighter. Your smile, your energy, your presence… honestly, you make my world softer and happier.</p>
+  <p>No matter the distance, you stay close to my heart every day.</p>
+  <p><strong>Will you be my Valentine?</strong></p>
+  <button class="yes" onclick="sayYes()">Yes 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+  <div id="response"></div>
+</div>
+<div id="popup">
+    <h2>🎉 She said YES! 🎉</h2>
+    <p>You just made this Valentine unforgettable ❤️💖💌</p>
+    <button onclick="closePopup()" style="padding:10px 20px; border:none; border-radius:10px; background:#ff4d6d; color:white; font-size:16px; cursor:pointer;">Close</button>
+</div>
+<script>
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('click', moveButton);
+noBtn.addEventListener('touchstart', moveButton);
+function moveButton(e) {
+  e.preventDefault();
+  const x = Math.random() * 150 - 75;
+  const y = Math.random() * 150 - 75;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+function sayYes() {
+  document.getElementById('response').innerHTML = "❤️ You just made my whole day, Gifty. I seriously can't wait for all the memories ahead 💖";
+  launchHearts(30);
+  launchConfetti(150);
+  document.getElementById('popup').style.display = 'block';
+  const frame = document.getElementById('musicPlayer');
+  frame.src = "https://www.youtube.com/embed/450p7goxZqg?autoplay=1&loop=1&playlist=450p7goxZqg";
+}
+function closePopup() { document.getElementById('popup').style.display = 'none'; }
+function launchHearts(count) {
+  const emojis = ['❤️','💖','💌','💕','💓'];
+  for (let i=0;i<count;i++) {
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=(Math.random()*3+3)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+setInterval(()=>launchHearts(2),1500);
+function launchConfetti(count){
+  const confettiEmojis=['🎉','✨','💖','💌','💝','💘'];
+  for(let i=0;i<count;i++){
+    const confetti=document.createElement('div');
+    confetti.innerHTML=confettiEmojis[Math.floor(Math.random()*confettiEmojis.length)];
+    confetti.style.position='absolute';
+    confetti.style.fontSize=(Math.random()*20+15)+'px';
+    confetti.style.left=Math.random()*window.innerWidth+'px';
+    confetti.style.top='-30px';
+    confetti.style.opacity=Math.random();
+    confetti.style.zIndex=15;
+    document.body.appendChild(confetti);
+    const fallDuration=Math.random()*3+3;
+    confetti.style.transition=`transform ${fallDuration}s linear, opacity ${fallDuration}s linear`;
+    setTimeout(()=>{confetti.style.transform=`translateY(${window.innerHeight+30}px) rotate(${Math.random()*360}deg)`; confetti.style.opacity=0;},50);
+    setTimeout(()=>confetti.remove(),fallDuration*1000);
+  }
+}
+</script>
+</body>
+</html>
